@@ -14,6 +14,7 @@
   <link rel="icon" href="services-assets/javed-solutions-icon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="services-assets/favicon.ico">
   <link rel="stylesheet" href="services.css">
+  <script defer src="project-guide.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,39 +31,97 @@
   </header>
   <main id="main">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Independent mechanical engineering &middot; Espoo, Finland</p>
-          <h1>Mechanical design and simulation for real hardware</h1>
-          <p class="hero-lead">CAD, analysis and technical documentation for founders, product teams and industrial businesses. Get editable files, clear assumptions and a project-specific quote.</p>
-          <div class="actions">
-            <a class="button primary" href="mailto:muhammaddanialjaved@gmail.com?subject=Javed%20Solutions%20project%20enquiry">Discuss a project <span aria-hidden="true">&rarr;</span></a>
-            <a class="button secondary" href="#services">Explore services <span aria-hidden="true">&rarr;</span></a>
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">Engineering solutions &middot; Espoo, Finland</p>
+        <h1>What can we help you build?</h1>
+        <p class="hero-lead">Choose your engineering challenge. Our mechanical engineers and specialist support work through one coordinated project lead.</p></div>
+      <p class="hero-note"><span>One project lead</span><span>Project-based quotes</span></p>
+    </div>
+    <div class="goal-workspace" id="goal-workspace" hidden>
+      <div class="goal-choices">
+        <fieldset><legend>01 / What do you need?</legend>
+          <div class="goal-grid">
+            <label class="goal"><input type="radio" name="project-goal" value="cad" checked><span><strong>Design a component</strong><small>Prototypes, fixtures and CAD</small></span></label>
+            <label class="goal"><input type="radio" name="project-goal" value="strength"><span><strong>Improve a weak part</strong><small>Stress, stiffness and FEA</small></span></label>
+            <label class="goal"><input type="radio" name="project-goal" value="thermal"><span><strong>Evaluate heat or flow</strong><small>Thermal studies and CFD</small></span></label>
+            <label class="goal"><input type="radio" name="project-goal" value="drawings"><span><strong>Prepare technical drawings</strong><small>Manufacturing and documentation</small></span></label>
+            <label class="goal"><input type="radio" name="project-goal" value="motion"><span><strong>Understand system motion</strong><small>Mechanisms and controls</small></span></label>
+            <label class="goal"><input type="radio" name="project-goal" value="data"><span><strong>Automate engineering data</strong><small>Calculations, reports and KPIs</small></span></label>
           </div>
-          <p class="hero-note">Remote collaboration &middot; Project-based pricing</p>
-        </div>
-        <figure class="hero-figure">
-          <img src="services-assets/axiom6-cad.webp" alt="Shaded SolidWorks CAD view of the AXIOM-6 six-axis robotic arm concept" width="1000" height="760">
-          <figcaption><span>Featured independent concept</span><strong><a href="https://danialjaved.github.io/portfolio/axiom6.html">AXIOM-6 robotic arm &nbsp;↗</a></strong><small>CAD, virtual motion and structural screening &middot; in progress</small></figcaption>
-        </figure>
+        </fieldset>
+        <p class="selection-hint">Not sure yet? Pick the closest goal. You can refine it before requesting a quote.</p><a class="text-link mobile-match-link" id="mobile-match-link" href="#goal-result">See your suggested approach &darr;</a>
       </div>
-    </section>
+      <div class="goal-result" id="goal-result">
+        <p class="eyebrow">02 / Suggested approach</p>
+        <h2 id="goal-heading">Mechanical CAD and prototyping</h2>
+        <p id="goal-description">Start from your sketch or requirements, establish the key interfaces, and develop an editable mechanical design for review.</p>
+        <figure id="goal-figure" class="goal-figure"><img id="goal-image" src="services-assets/axiom6-cad.webp" alt="Shaded SolidWorks CAD view of the AXIOM-6 robotic arm concept"><figcaption><span id="goal-case-label">Independent concept &middot; in progress</span><a id="goal-case-link" href="https://danialjaved.github.io/portfolio/axiom6.html">AXIOM-6 robotic arm <span aria-hidden="true">&nearr;</span></a></figcaption></figure>
+        <div id="goal-data-figure" class="data-figure" hidden><p>Example reporting workflow</p><div class="flow-diagram"><span>Source records</span><b aria-hidden="true">&rarr;</b><span>Clean &amp; check</span><b aria-hidden="true">&rarr;</b><span>Dashboard</span></div><small>Illustrative workflow; not client data</small><a class="text-link" href="https://danialjaved.github.io/portfolio/maintenance.html">Maintenance reporting case study &nearr;</a></div>
+        <p id="goal-example">Six-axis CAD layout with virtual motion checks; not a fabricated product.</p>
+        <div class="goal-deliverables"><h3>Typical outputs</h3><ul id="goal-outputs"><li>Editable CAD model</li><li>STEP/STL files</li><li>Design review notes</li></ul></div>
+        <a class="button primary" href="#brief" id="start-brief">Build a project brief <span aria-hidden="true">&rarr;</span></a>
+        <p class="sr-only" id="goal-status" role="status"></p>
+      </div>
+    </div>
+    <div class="fallback-hero" id="fallback-hero">
+      <div><p>Our engineering team offers mechanical CAD, drawings, simulation, motion studies and engineering data analysis under one coordinated project lead. Every assignment starts with an agreed scope and project-specific quote.</p>
+        <div class="actions"><a class="button primary" href="mailto:muhammaddanialjaved@gmail.com?subject=Javed%20Solutions%20project%20enquiry">Discuss a project &rarr;</a><a class="button secondary" href="#services">Explore services</a></div></div>
+      <figure class="hero-figure"><img src="services-assets/axiom6-cad.webp" alt="Shaded CAD view of AXIOM-6 robotic arm concept" width="1000" height="760"><figcaption><span>Featured independent concept</span><strong><a href="https://danialjaved.github.io/portfolio/axiom6.html">AXIOM-6 robotic arm &nearr;</a></strong><small>CAD, virtual motion and structural screening &middot; in progress</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section brief-section" id="brief" hidden>
+ <div class="wrap">
+  <div class="section-head"><div><p class="eyebrow dark">03 / Project brief</p><h2>Let's define your project</h2></div><p>Choose the files and support you need. You'll get a practical brief you can save or send for a tailored quote.</p></div>
+  <div class="brief-grid">
+   <form id="brief-form" novalidate>
+    <ol class="brief-steps" aria-label="Brief progress"><li aria-current="step">1. Deliverables</li><li>2. Details</li><li>3. Review</li></ol>
+    <div class="brief-step" data-step="0">
+      <h3 tabindex="-1">Choose your outputs</h3>
+      <p class="current-goal">Goal: <strong id="brief-goal">Design a component</strong> <a href="#goal-workspace" id="change-goal">Change</a></p>
+      <fieldset><legend>Select one or more deliverables</legend><div class="output-choices" id="brief-outputs"></div></fieldset>
+      <p class="field-error" id="scope-error" role="alert" hidden>Choose at least one deliverable to continue.</p>
+      <div class="step-actions"><button type="button" class="button primary next-step">Continue to project details &rarr;</button></div>
+    </div>
+    <div class="brief-step" data-step="1" hidden>
+      <h3 tabindex="-1">Tell us what you're working with</h3>
+      <label class="field">Existing assets <select id="brief-assets"><option value="">Not decided</option><option>Sketch or reference images</option><option>Existing CAD or drawing</option><option>Measurements or test data</option><option>Existing design and data</option><option>Starting from a concept</option></select></label>
+      <label class="field">Key constraints (optional) <textarea id="brief-constraints" maxlength="400" rows="3" placeholder="Dimensions, materials, loads, interfaces, file formats..."></textarea></label>
+      <label class="field">Target timing <select id="brief-time"><option value="">Flexible / to discuss</option><option>Within a week</option><option>Within 2–4 weeks</option><option>More than a month</option><option>Specific deadline (include in notes)</option></select></label>
+      <label class="field">Additional notes (optional) <textarea id="brief-notes" maxlength="500" rows="3" placeholder="A short overview of the intended use or deadline"></textarea></label>
+      <div class="step-actions"><button type="button" class="button secondary prev-step">&larr; Back</button><button type="button" class="button primary next-step">Review brief &rarr;</button></div>
+    </div>
+    <div class="brief-step" data-step="2" hidden>
+      <h3 tabindex="-1">Review and share your brief</h3>
+      <p>Your details stay in this browser unless you copy, download or open your email application. Review and edit before sending.</p>
+      <label for="brief-summary" class="sr-only">Project brief text</label><textarea id="brief-summary" class="brief-summary" readonly rows="11"></textarea>
+      <div class="step-actions"><button type="button" class="button secondary prev-step">&larr; Edit details</button><button type="button" class="button secondary" id="copy-brief">Copy brief</button><button type="button" class="button secondary" id="download-brief">Download .txt</button></div>
+      <a class="button primary email-draft" id="email-brief" href="mailto:muhammaddanialjaved@gmail.com?subject=Javed%20Solutions%20project%20enquiry">Open email draft &nearr;</a>
+      <p class="field-note">Opens your email client only. Nothing is sent automatically.</p>
+    </div>
+    <div class="form-footer"><button type="button" class="plain-button" id="reset-brief">Reset brief</button><span id="brief-status" role="status" aria-live="polite"></span></div>
+   </form>
+   <aside class="brief-aside"><p class="eyebrow">Your brief</p><h3 id="aside-goal">Design a component</h3><ul id="aside-outputs"></ul><div class="aside-meta"><span>Assets: <strong id="aside-assets">To discuss</strong></span><span>Timing: <strong id="aside-time">Flexible</strong></span></div><p>Scope, feasibility, fees, timing and revisions are agreed individually. Do not enter confidential details or files here.</p></aside>
+  </div>
+ </div>
+</section>
     <section class="offerings section" id="services">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow dark">01 / Services</p><h2>Engineering services</h2></div><p>Choose one defined task, or combine services into a small design and validation package.</p></div>
+        <div class="section-head"><div><p class="eyebrow dark">04 / Services</p><h2>Engineering services</h2></div><p>Choose one defined task, or combine services into a small design and validation package.</p></div>
         <div class="service-grid">
-          <article class="service"><div class="service-top"><span class="num">01</span><span class="label">Design</span></div><h3>Mechanical CAD &amp; prototyping</h3><p>Translate a sketch, model or requirement into an editable mechanical design for your next iteration.</p><h4>Typical deliverables</h4><ul><li>Parametric parts and assemblies</li><li>Jigs, fixtures, enclosures and mechanisms</li><li>STEP/STL and design review notes</li></ul></article>
-          <article class="service"><div class="service-top"><span class="num">02</span><span class="label">Documentation</span></div><h3>Technical drawings &amp; CAD conversion</h3><p>Make design information clearer for suppliers, workshop discussions and prototyping.</p><h4>Typical deliverables</h4><ul><li>Dimensioned 2D drawings and exploded views</li><li>Bills of materials and neutral CAD formats</li><li>Drawing updates and manufacturing review notes</li></ul></article>
-          <article class="service"><div class="service-top"><span class="num">03</span><span class="label">Simulation</span></div><h3>FEA, CFD &amp; thermal screening</h3><p>Compare options, investigate design risks and identify what should be tested before committing to a prototype.</p><h4>Typical deliverables</h4><ul><li>Stress, deflection, thermal and airflow studies</li><li>Load cases, assumptions and sensitivity checks</li><li>Plots, conclusions and validation recommendations</li></ul></article>
-          <article class="service"><div class="service-top"><span class="num">04</span><span class="label">Dynamics</span></div><h3>Mechanisms, dynamics &amp; controls</h3><p>Explore how a mechanical system moves or responds to its inputs before hardware integration.</p><h4>Typical deliverables</h4><ul><li>Kinematics and motion studies</li><li>MATLAB scripts and control-system models</li><li>Simulation comparisons and test plans</li></ul></article>
-          <article class="service"><div class="service-top"><span class="num">05</span><span class="label">Data automation</span></div><h3>Engineering data &amp; dashboards</h3><p>Turn equipment, measurement or maintenance data into a repeatable workflow that supports decisions.</p><h4>Typical deliverables</h4><ul><li>Excel/Power Query and Power BI reports</li><li>Python or MATLAB calculations and data checks</li><li>KPI dashboards and documented workflows</li></ul></article>
-          <article class="service"><div class="service-top"><span class="num">06</span><span class="label">Reporting</span></div><h3>Technical reporting &amp; design review</h3><p>Make the reasoning behind an engineering decision easy for a colleague, supplier or stakeholder to review.</p><h4>Typical deliverables</h4><ul><li>Calculation sheets and structured reports</li><li>Design comparisons and requirements lists</li><li>Annotated figures and next-step recommendations</li></ul></article>
+          <article class="service"><div class="service-top"><span class="num">01</span><span class="label">Design</span></div><h3>Mechanical CAD &amp; prototyping</h3><p>Translate a sketch, model or requirement into an editable mechanical design for your next iteration.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Parametric parts and assemblies</li><li>Jigs, fixtures, enclosures and mechanisms</li><li>STEP/STL and design review notes</li></ul></details></article>
+          <article class="service"><div class="service-top"><span class="num">02</span><span class="label">Documentation</span></div><h3>Technical drawings &amp; CAD conversion</h3><p>Make design information clearer for suppliers, workshop discussions and prototyping.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Dimensioned 2D drawings and exploded views</li><li>Bills of materials and neutral CAD formats</li><li>Drawing updates and manufacturing review notes</li></ul></details></article>
+          <article class="service"><div class="service-top"><span class="num">03</span><span class="label">Simulation</span></div><h3>FEA, CFD &amp; thermal screening</h3><p>Compare options, investigate design risks and identify what should be tested before committing to a prototype.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Stress, deflection, thermal and airflow studies</li><li>Load cases, assumptions and sensitivity checks</li><li>Plots, conclusions and validation recommendations</li></ul></details></article>
+          <article class="service"><div class="service-top"><span class="num">04</span><span class="label">Dynamics</span></div><h3>Mechanisms, dynamics &amp; controls</h3><p>Explore how a mechanical system moves or responds to its inputs before hardware integration.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Kinematics and motion studies</li><li>MATLAB scripts and control-system models</li><li>Simulation comparisons and test plans</li></ul></details></article>
+          <article class="service"><div class="service-top"><span class="num">05</span><span class="label">Data automation</span></div><h3>Engineering data &amp; dashboards</h3><p>Turn equipment, measurement or maintenance data into a repeatable workflow that supports decisions.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Excel/Power Query and Power BI reports</li><li>Python or MATLAB calculations and data checks</li><li>KPI dashboards and documented workflows</li></ul></details></article>
+          <article class="service"><div class="service-top"><span class="num">06</span><span class="label">Reporting</span></div><h3>Technical reporting &amp; design review</h3><p>Make the reasoning behind an engineering decision easy for a colleague, supplier or stakeholder to review.</p><details class="service-details"><summary>Typical deliverables</summary><ul><li>Calculation sheets and structured reports</li><li>Design comparisons and requirements lists</li><li>Annotated figures and next-step recommendations</li></ul></details></article>
         </div>
       </div>
     </section>
     <section class="work section" id="work">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow dark">02 / Selected work</p><h2>Selected engineering work</h2></div><p>Examples of independent and academic engineering studies, not paid client endorsements.</p></div>
+        <div class="section-head"><div><p class="eyebrow dark">05 / Selected work</p><h2>Selected engineering work</h2></div><p>Examples of independent and academic engineering studies, not paid client endorsements.</p></div>
         <div class="work-grid">
           <article><a class="work-image" href="https://danialjaved.github.io/portfolio/housing.html"><img src="services-assets/milling.webp" alt="Simulated rough milling setup for a supplied UCP 206 bearing housing" loading="lazy"></a><div class="work-text"><p class="eyebrow dark">CAD / CAM &middot; Academic study</p><h3><a href="https://danialjaved.github.io/portfolio/housing.html">Bearing housing</a></h3><p>Dimensioned drawings, four planned machining setups and stock comparison in simulation. Physical inspection remains necessary.</p><a class="text-link" href="https://danialjaved.github.io/portfolio/housing.html">View case study <span aria-hidden="true">&rarr;</span></a></div></article>
           <article><a class="work-image" href="https://danialjaved.github.io/portfolio/linkage.html"><img src="services-assets/platform-deflection.webp" alt="Simulated link displacement result in the lifting mechanism study" loading="lazy"></a><div class="work-text"><p class="eyebrow dark">Structure &middot; Team study</p><h3><a href="https://danialjaved.github.io/portfolio/linkage.html">Lifting mechanism</a></h3><p>Compared link dimensions, simulated displacement and material use across nine design iterations, including the remaining performance gap.</p><a class="text-link" href="https://danialjaved.github.io/portfolio/linkage.html">View case study <span aria-hidden="true">&rarr;</span></a></div></article>
@@ -73,11 +132,11 @@
     </section>
     <section class="process section" id="process">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow dark">03 / Process</p><h2>From brief to handover</h2></div><p>Each project starts with an agreed scope and ends with a handover you can understand and use.</p></div>
+        <div class="section-head"><div><p class="eyebrow dark">06 / Process</p><h2>From brief to handover</h2></div><p>One coordinated lead, with mechanical engineers and engineering specialists involved according to the agreed scope.</p></div>
         <ol class="steps">
           <li><span>01</span><h3>Brief</h3><p>Share the problem, inputs, intended use and target date.</p></li>
           <li><span>02</span><h3>Scope &amp; quote</h3><p>Agree deliverables, exclusions, fee, timing and revision allowance before work starts.</p></li>
-          <li><span>03</span><h3>Design &amp; review</h3><p>Work through the agreed task and review the main findings or design options together.</p></li>
+          <li><span>03</span><h3>Design &amp; review</h3><p>We coordinate the right engineering disciplines, work through the agreed task and review the findings together.</p></li>
           <li><span>04</span><h3>Handover</h3><p>Deliver the agreed files, assumptions, limitations and any recommended next checks.</p></li>
         </ol>
       </div>
@@ -85,8 +144,8 @@
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <div>
-          <p class="eyebrow">04 / Contact</p><h2>Have an engineering task in mind?</h2>
-          <p>Javed Solutions is the engineering-services brand of Danial Javed, a mechanical engineer with industrial maintenance, operations and manufacturing experience. Share your brief; I'll confirm whether the project fits my scope and provide a tailored quote.</p>
+          <p class="eyebrow">07 / Contact</p><h2>Have an engineering task in mind?</h2>
+          <p>Javed Solutions is led by Danial Javed, a mechanical engineer with industrial maintenance, operations and manufacturing experience. Our dedicated team of mechanical engineers and other engineering specialists supports projects according to their needs. Share your brief; we will confirm the right scope and provide a tailored quote.</p>
           <a class="button primary" href="mailto:muhammaddanialjaved@gmail.com?subject=Javed%20Solutions%20project%20enquiry&body=Project%20or%20problem%3A%0A%0ARequired%20deliverables%3A%0A%0ATarget%20date%20or%20timeline%3A%0A">Send a project brief <span aria-hidden="true">&rarr;</span></a>
           <a class="email" href="mailto:muhammaddanialjaved@gmail.com">muhammaddanialjaved@gmail.com</a>
         </div>
