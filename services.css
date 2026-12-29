@@ -55,3 +55,33 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .workflow-note strong{font-weight:600;color:var(--ink)}
 @media(max-width:1024px){.capability-grid{gap:12px}.capability-head{padding:16px 12px}.capability .service{padding:16px 12px}.project-flow{gap:16px}.project-flow li:not(:last-child)::after{width:calc(100% + 16px - 68px)}.project-flow li:not(:last-child)::before{left:calc(150% + 16px - 43px)}.project-flow li p{min-height:100px}}
 @media(max-width:760px){.capability-grid{grid-template-columns:1fr;gap:12px}.capability-head{min-height:auto;padding:16px}.capability .service{min-height:auto;padding:16px}.project-flow{grid-template-columns:1fr;gap:0;padding:20px 16px}.project-flow li{text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:start;gap:16px;padding-bottom:24px}.project-flow li:last-child{padding-bottom:0}.flow-node{width:56px;height:56px;margin:0}.flow-node svg{width:30px;height:30px}.project-flow li:not(:last-child)::after{left:28px;top:56px;width:1px;height:calc(100% - 56px)}.project-flow li:not(:last-child)::before{left:24px;top:calc(100% - 12px);transform:rotate(135deg)}.project-flow h3{font-size:1.1rem;margin-bottom:4px}.project-flow li p{min-height:0;font-size:.92rem}.flow-output{font-size:.83rem;margin-top:8px;padding-top:4px}.workflow-note{gap:4px;display:grid}}
+/* V5: flagship product development offer and lifecycle. */
+.flagship-goal{grid-column:1/-1;min-height:84px;align-items:flex-start;position:relative;border-color:#acc4d7}
+.flagship-goal span:nth-of-type(1){flex:1}
+.flagship-goal .flagship-mark{font-size:.77rem;line-height:1.4;color:var(--accent);font-weight:500;white-space:nowrap;margin-left:4px;padding-top:4px}
+#product-case-extra{margin-top:4px!important}
+#product-case-extra .text-link{font-size:.87rem;min-height:44px}
+.product-package{display:grid;grid-template-columns:0.9fr 1.1fr;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:24px}
+.product-intro{background:var(--navy);color:#fff;padding:32px;min-width:0}
+.product-tag{font-size:.8rem;font-weight:500;color:#d0e3f0;margin-bottom:8px}
+.product-intro h3{font-size:clamp(1.7rem,2.4vw,2.35rem);font-weight:500;line-height:1.12;letter-spacing:-.03em}
+.product-intro>p:not(.product-tag){font-size:.96rem;line-height:1.6;color:#e0e9ed;margin-top:16px}
+.product-intro .button{margin-top:20px;background:#fff;color:var(--navy);border-color:#fff}
+.product-intro .button:hover{background:#dce7ed;border-color:#dce7ed}
+.product-evidence{display:grid;gap:8px;border-top:1px solid #637683;margin-top:24px;padding-top:16px}
+.product-evidence p{font-size:.84rem;color:#c7d4dc}
+.product-evidence a{font-size:.88rem;line-height:1.5;color:#e9f4fb;padding-block:6px;min-height:44px;display:flex;align-items:center;text-underline-offset:3px}
+.lifecycle{padding:24px 28px;min-width:0}
+.lifecycle>h4{font-size:1.16rem;font-weight:500;line-height:1.3;margin-bottom:16px}
+.lifecycle ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.lifecycle li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;position:relative;padding-bottom:16px}
+.lifecycle li:last-child{padding-bottom:0}
+.life-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid #b7c8d6;background:var(--paper);border-radius:5px;color:var(--accent);z-index:1}
+.life-icon svg{width:24px;height:24px}
+.lifecycle li:not(:last-child)::after{content:"";position:absolute;left:21px;top:42px;width:1px;height:calc(100% - 42px);background:#90a9bc}
+.lifecycle h5{margin:0 0 3px;font-size:.98rem;font-weight:600;line-height:1.4}
+.lifecycle li p{font-size:.88rem;color:var(--secondary);line-height:1.5}
+.product-scope{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;color:var(--secondary);font-size:.83rem;line-height:1.55}
+@media(max-width:1024px){.product-intro{padding:24px}.lifecycle{padding:20px}}
+@media(max-width:760px){.flagship-goal{min-height:104px;gap:8px}.flagship-goal .flagship-mark{display:none}.product-package{grid-template-columns:1fr;margin-bottom:20px}.product-intro{padding:24px 20px}.lifecycle{padding:20px}.product-intro .button{width:100%;justify-content:space-between}.product-evidence a{min-height:44px}}
+@media(min-width:1025px){.goal-grid .goal:not(.flagship-goal){min-height:96px}.goal-result:has(#product-case-extra:not([hidden])) .goal-figure img{height:112px}}

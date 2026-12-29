@@ -4,6 +4,7 @@
   const base = 'https://danialjaved.github.io/portfolio/';
   const contact = 'muhammaddanialjaved@gmail.com';
   const goals = {
+    product: { title:'Develop a product end to end', service:'End-to-end product development', description:'From idea and requirements to detailed engineering and validation. Prototype fabrication and testing are agreed based on feasibility, access and sourcing.', image:'axiom6-cad.webp', alt:'CAD view of the AXIOM-6 robotic arm concept', label:'Independent concept · in progress', project:'AXIOM-6 robotic arm', page:'axiom6.html', example:'Six-axis CAD layout with virtual motion checks; not a fabricated product.', outputs:['Concept and requirements','Detailed CAD and drawings','Engineering validation plan','Prototype coordination (if feasible)','Functional tests & iteration (if agreed)','Handover package'], suggested:6 },
     cad: { title:'Design a component', service:'Mechanical CAD and prototyping', description:'Start from your sketch or requirements, establish the interfaces, then develop an editable mechanical design for review.', image:'axiom6-cad.webp', alt:'CAD view of the AXIOM-6 robotic arm concept', label:'Independent concept · in progress', project:'AXIOM-6 robotic arm', page:'axiom6.html', example:'Six-axis CAD layout with virtual motion checks; not a fabricated product.', outputs:['Editable CAD model','STEP/STL files','Design review notes','Dimensioned drawings','Assembly and BOM'], suggested:3 },
     strength: { title:'Improve a weak part', service:'Structural simulation and design review', description:'Compare geometry, load paths and material options with clearly stated assumptions, then identify the next physical checks.', image:'platform-deflection.webp', alt:'Simulated displacement result for a lifting mechanism link', label:'Academic team study', project:'Lifting mechanism', page:'linkage.html', example:'Compared dimensions, simulated displacement and material use across nine design iterations.', outputs:['Stress and deflection screening','Load cases and assumptions','Design comparison','Revised CAD','Verification recommendations'], suggested:3 },
     thermal: { title:'Evaluate heat or flow', service:'CFD and thermal screening', description:'Explore airflow, pressure or temperature under agreed operating conditions, with sensitivity checks where the scope allows.', image:'speed.webp', alt:'Simulated speed field around the NACA 2412 airfoil', label:'Independent simulation study', project:'NACA 2412 airfoil screening', page:'airfoil.html', example:'Three mesh levels and force predictions compared; convergence alone did not establish mesh independence.', outputs:['CFD or thermal study','Boundary conditions and assumptions','Plots and engineering report','Sensitivity or mesh assessment','Validation recommendations'], suggested:3 },
@@ -16,7 +17,7 @@
   const form = q('brief-form');
   const steps = [...form.querySelectorAll('.brief-step')];
   const stepLabels = [...form.querySelectorAll('.brief-steps li')];
-  let goal = 'cad';
+  let goal = 'product';
   let step = 0;
   let suggested = new Set();
 
@@ -82,6 +83,7 @@
     q('goal-heading').textContent=info.service;
     q('goal-description').textContent=info.description;
     q('goal-example').textContent=info.example;
+    q('product-case-extra').hidden=key!=='product';
     q('brief-goal').textContent=info.title;
     q('goal-figure').hidden=!info.image;
     q('goal-data-figure').hidden=!!info.image;
@@ -139,7 +141,9 @@
     q('brief-status').textContent='Download prepared.';
   });
   // Only enable interactive UI once handlers and initial state are ready.
-  selectGoal('cad',false);
+  selectGoal('product',false);
+  q('select-product').href='#brief';
+  q('select-product').addEventListener('click',()=>{selectGoal('product',true);requestAnimationFrame(()=>steps[0].querySelector('h3').focus({preventScroll:true}));});
   q('fallback-hero').hidden=true;
   q('goal-workspace').hidden=false;
   q('brief').hidden=false;
