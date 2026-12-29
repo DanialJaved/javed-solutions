@@ -146,5 +146,7 @@
   q('select-product').addEventListener('click',()=>{selectGoal('product',true);requestAnimationFrame(()=>steps[0].querySelector('h3').focus({preventScroll:true}));});
   q('fallback-hero').hidden=true;
   q('goal-workspace').hidden=false;
+  q('hero-project-cta').href='#goal-workspace';
+  q('hero-project-cta').addEventListener('click',()=>requestAnimationFrame(()=>radios.find(radio=>radio.checked)?.focus({preventScroll:true})));
   q('brief').hidden=false;
 })();
