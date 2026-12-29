@@ -36,3 +36,6 @@ Read [official free React Bits introduction](https://reactbits.dev/get-started/i
 ## Release
 
 Reviewed locally on an isolated branch from published V1; no changes to the job portfolio repository. No publication or payment activation in this candidate. See external review checkpoint for browser test screenshots and release approval.
+## Brand integration
+
+The new outlined Javed Solutions V01 Solution Forward SVG wordmark and icon (matching the Javed Industries family) were supplied by the parallel logo design workstream. The desktop header uses a 208px-wide wordmark, mobile 184px. Vector icon and ICO favicon included; the existing Javed Industries branding on AXIOM-6 art remains untouched.

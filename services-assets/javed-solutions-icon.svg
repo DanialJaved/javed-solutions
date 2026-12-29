@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" version="1.1">
+  <title>Javed Solutions JS icon</title>
+  <desc>Javed Solutions family identity. Shared custom JAVED vector geometry; editable paths, no live fonts or raster assets.</desc>
+  <g id="symbol-JS">
+    <path id="shared-forge-J" fill="#17232E" fill-rule="nonzero" d="M24 7 H106 L111 15 L91 100 L65 126 H15 L0 111 L6 92 H32 L28 103 H55 L68 91 L83 34 H13 Z" transform="matrix(0.92,0,0,0.92,15,34)" />
+    <path id="solution-S" fill="#155B98" fill-rule="nonzero" d="M128 7 H176 L170 31 H142 L138 48 H158 L165 58 L153 110 L136 126 H83 L89 102 H124 L131 78 H111 L104 68 L117 20 Z" transform="matrix(0.92,0,0,0.92,15,34)" />
+  </g>
+</svg>
