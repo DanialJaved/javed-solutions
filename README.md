@@ -1,15 +1,27 @@
-# Javed Solutions
+# Javed Solutions website
 
-A static, client-facing engineering services portfolio hosted at `https://danialjaved.github.io/javed-solutions/`.
+React + Vite marketing site for Javed Solutions.
 
-## Site
+## Run locally
 
-- `index.html` — responsive landing page, service offerings, selected engineering work, project process and contact.
-- `services.css` — local, self-contained stylesheet; no external JavaScript, forms, analytics or payment integration.
-- `services-assets/` — four previously published engineering portfolio illustrations, used with case-study links and appropriate qualifications, plus a local JS mark.
+```powershell
+npm install
+npm run dev
+```
 
-Each project is quoted individually. No fixed public tariff, registered-company claim or independent safety certification is presented. Paid work is scoped around suitably licensed tools and agreed verification.
+## Build
 
-The prior personal homepage is retained unchanged in the repository history at `bf4c6fbfbf808f2097553fc5c52388c59698d7ea`. Original assets, stylesheet and script remain in the repository. The separate job portfolio is not modified; this site links to relevant evidence already published there.
+```powershell
+npm run build
+```
 
-To preview, serve the repository directory using a local static server or open `index.html`. The production site uses the GitHub Pages `/javed-solutions/` subpath.
+The production files are written to `dist/`. The build uses relative asset paths, so it can be deployed to Cloudflare Pages or another static host.
+
+## Project notes
+
+- Brand palette: ink `#17232E`, blue `#155B98`, reverse accent `#75B8EF`.
+- Logo files live in `public/brand/`.
+- Danial's own engineering visuals live in `public/images/`.
+- Package prices and lead times are starting points and should be confirmed before public launch.
+- See `IMAGE_CREDITS.md` for third-party image sources.
+- See `DEPLOYMENT.md` for the Cloudflare Pages plan.
