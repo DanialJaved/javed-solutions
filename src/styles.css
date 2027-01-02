@@ -516,3 +516,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .about-image{max-height:760px}
 .about-image img{height:760px}
 @media(max-width:1050px){.hero-object{width:min(920px,100%);margin:48px 0 0}.about{grid-template-columns:1fr}.about-image img{height:560px}}
+
+/* Polish pass 2: audit fixes */
+@media(max-width:1250px){.hero-object{position:relative;right:auto;bottom:auto;width:min(760px,100%);margin:48px 0 0}.hero{padding-bottom:72px}}
+.gap-copy strong{white-space:normal;font-size:clamp(22px,2.2vw,36px)}
+.gap-panel img{filter:saturate(.9) contrast(1.02)}
+.capability-visual figure img{object-fit:cover}
+.lead-photo img{object-position:center 12%}
+.map-pin{font-size:10px;background:rgba(251,250,247,.82);padding:2px 6px;border-radius:999px}
+.package-detail{align-items:start}
+.expert-interest{grid-template-columns:1fr auto}
+section[id]{scroll-margin-top:96px}
