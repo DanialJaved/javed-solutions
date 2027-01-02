@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const email = 'hello.javedsolutions@outlook.com';
 const briefHref = `mailto:${email}?subject=${encodeURIComponent('Javed Solutions project brief')}&body=${encodeURIComponent('What are you building?\n\nWhat do you already have — sketch, CAD or prototype?\n\nWhat deliverable do you need?\n\nWhen do you need it?')}`;
@@ -106,49 +100,115 @@ const process = [
   ['Delivery', 'Editable files, drawings, BOM and report. The design and documentation are yours.'],
 ];
 
+const gaps = [
+  {
+    title: 'No CAD yet',
+    body: 'The idea can be discussed, but not prototyped.',
+    image: 'images/concept-sketch.jpg',
+    alt: 'Engineer sketching a mechanical concept in a notebook',
+  },
+  {
+    title: 'CAD, no drawings',
+    body: 'The model exists. Manufacturing still needs dimensions and a BOM.',
+    image: 'images/axiom-6.webp',
+    alt: 'Six-axis robotic arm CAD model',
+    blend: true,
+  },
+  {
+    title: 'Prototype, no proof',
+    body: 'It worked once. Loads, heat and failure modes remain unknown.',
+    image: 'images/prototype-print.jpg',
+    alt: 'Freshly 3D-printed prototype parts beside a printer',
+  },
+  {
+    title: 'Team at capacity',
+    body: 'The work is clear. Nobody has spare engineering hours.',
+    image: 'images/industrial.jpg',
+    alt: 'Engineer working with industrial machinery',
+  },
+];
+
+/* One interaction model everywhere: content reveals itself as you scroll.
+   No auto-advance timers, no hover/tap expanding panels. */
 function Reveal({ children, className = '', delay = 0 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 34 }}
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px' }}
-      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-8% 0px' }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-function Header() {
+const navItems = [
+  ['capabilities', 'Capabilities'],
+  ['packages', 'Packages'],
+  ['about', 'About'],
+  ['contact', 'Contact'],
+];
+
+function Header({ route }) {
   return (
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="Javed Solutions home">
+      <a className="brand" href="#/" aria-label="Javed Solutions home">
         <img src="brand/javed-solutions.svg" alt="Javed Solutions" />
       </a>
       <nav aria-label="Main navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#process">Process</a>
-        <a href="#packages">Packages</a>
-        <a href="#about">Studio</a>
+        {navItems.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#/${id}`}
+            className={route === id ? 'active' : ''}
+            aria-current={route === id ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
       </nav>
-      <a className="header-cta" href={briefHref}>Send a brief</a>
+      <a className="header-cta" href={briefHref}>Send brief</a>
     </header>
   );
 }
 
-function Hero() {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, reduceMotion ? 1 : 1.06]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.18]);
-
+function SiteFooter() {
   return (
-    <section className="hero" id="top" ref={ref}>
+    <footer className="site-footer">
+      <span>© 2027 Javed Solutions · Espoo, Finland</span>
+      <nav aria-label="Footer navigation">
+        {navItems.map(([id, label]) => (
+          <a key={id} href={`#/${id}`}>{label}</a>
+        ))}
+      </nav>
+      <a href={`mailto:${email}`}>{email}</a>
+    </footer>
+  );
+}
+
+function PageIntro({ kicker, title, intro }) {
+  return (
+    <div className="page-intro">
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <p className="kicker">{kicker}</p>
+        <h1 className="page-title">{title}</h1>
+        {intro && <p className="page-lede">{intro}</p>}
+      </motion.div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero">
       <div className="hero-grid" aria-hidden="true" />
-      <motion.div className="hero-copy" style={{ opacity: copyOpacity }}>
+      <div className="hero-copy">
         <motion.p
           className="kicker"
           initial={{ opacity: 0, y: 18 }}
@@ -182,17 +242,16 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href={briefHref}>Start a project <span>↗</span></a>
-            <a className="text-link" href="#packages">See fixed-scope packages</a>
+            <a className="text-link" href="#/packages">See fixed-scope packages</a>
           </div>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.figure
         className="hero-object"
-        initial={{ opacity: 0, y: 70, rotate: -1.5 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
-        transition={{ duration: 1.15, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{ y: imageY, scale: imageScale }}
+        initial={{ opacity: 0, y: 48 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.05, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <img src="images/axiom-6.webp" alt="AXIOM-6 six-axis robotic arm designed in CAD" />
         <figcaption>
@@ -211,74 +270,6 @@ function Hero() {
   );
 }
 
-const gaps = [
-  {
-    title: 'No CAD yet',
-    body: 'The idea can be discussed, but not prototyped.',
-    image: 'images/concept-sketch.jpg',
-    alt: 'Engineer sketching a mechanical concept in a notebook',
-  },
-  {
-    title: 'CAD, no drawings',
-    body: 'The model exists. Manufacturing still needs dimensions and a BOM.',
-    image: 'images/axiom-6.webp',
-    alt: 'Six-axis robotic arm CAD model',
-  },
-  {
-    title: 'Prototype, no proof',
-    body: 'It worked once. Loads, heat and failure modes remain unknown.',
-    image: 'images/prototype-print.jpg',
-    alt: 'Freshly 3D-printed prototype parts beside a printer',
-  },
-  {
-    title: 'Team at capacity',
-    body: 'The work is clear. Nobody has spare engineering hours.',
-    image: 'images/industrial.jpg',
-    alt: 'Engineer working with industrial machinery',
-  },
-];
-
-function GapGallery() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (paused || reduceMotion) return undefined;
-    const timer = setInterval(() => setActive((value) => (value + 1) % gaps.length), 3600);
-    return () => clearInterval(timer);
-  }, [paused, reduceMotion, active]);
-
-  return (
-    <div
-      className="gap-gallery"
-      aria-label="Common engineering gaps"
-      onMouseLeave={() => setPaused(false)}
-      onBlur={() => setPaused(false)}
-    >
-      {gaps.map((item, index) => (
-        <button
-          key={item.title}
-          type="button"
-          className={active === index ? 'gap-panel active' : 'gap-panel'}
-          onMouseEnter={() => { setActive(index); setPaused(true); }}
-          onFocus={() => { setActive(index); setPaused(true); }}
-          onClick={() => { setActive(index); setPaused(true); }}
-          aria-expanded={active === index}
-        >
-          <img src={item.image} alt={item.alt} />
-          <span className="gap-shade" aria-hidden="true" />
-          <span className="gap-copy">
-            <small>0{index + 1}</small>
-            <strong>{item.title}</strong>
-            <em>{item.body}</em>
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function Manifesto() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 82%', 'end 42%'] });
@@ -294,26 +285,29 @@ function Manifesto() {
         </h2>
       </Reveal>
       <div className="manifesto-line"><motion.span style={{ width }} /></div>
-      <GapGallery />
+      <div className="gap-grid">
+        {gaps.map((item, index) => (
+          <Reveal key={item.title} className="reveal-cell" delay={index * 0.08}>
+            <article className="gap-card">
+              <div className={item.blend ? 'card-image blend-image' : 'card-image'}>
+                <img src={item.image} alt={item.alt} loading="lazy" />
+              </div>
+              <div className="gap-card-copy">
+                <small>0{index + 1}</small>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
 
-function Capabilities() {
-  const [active, setActive] = useState(capabilities[0]);
-  const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (paused || reduceMotion) return undefined;
-    const timer = setInterval(() => {
-      setActive((value) => capabilities[(capabilities.indexOf(value) + 1) % capabilities.length]);
-    }, 4200);
-    return () => clearInterval(timer);
-  }, [paused, reduceMotion, active]);
-
+function CapabilitiesTeaser() {
   return (
-    <section className="capabilities" id="capabilities">
+    <section className="teaser cap-teaser">
       <div className="section-heading">
         <Reveal>
           <p className="kicker">Capabilities</p>
@@ -321,66 +315,28 @@ function Capabilities() {
         </Reveal>
         <Reveal delay={0.1}>
           <p>Start with the problem you have today. Add specialists only when the work earns them.</p>
+          <a className="text-link section-link" href="#/capabilities">Explore capabilities</a>
         </Reveal>
       </div>
-
-      <div className="capability-stage" onMouseLeave={() => setPaused(false)} onBlur={() => setPaused(false)}>
-        <div className="capability-list" role="tablist" aria-label="Engineering capabilities">
-          {capabilities.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={active.id === item.id}
-              className={active.id === item.id ? 'active' : ''}
-              onClick={() => { setActive(item); setPaused(true); }}
-              onMouseEnter={() => { setActive(item); setPaused(true); }}
-              onFocus={() => { setActive(item); setPaused(true); }}
-            >
+      <div className="cap-teaser-grid">
+        {capabilities.map((item, index) => (
+          <Reveal key={item.id} className="reveal-cell" delay={(index % 3) * 0.08}>
+            <article className="cap-teaser-card">
               <span>{item.number}</span>
-              <strong>{item.title}</strong>
-              <i>↗</i>
-            </button>
-          ))}
-        </div>
-
-        <div className="capability-visual">
-          <AnimatePresence mode="wait">
-            <motion.figure
-              key={active.id}
-              initial={{ opacity: 0, scale: 1.035 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.99 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <img src={active.image} alt={active.alt} />
-            </motion.figure>
-          </AnimatePresence>
-          <AnimatePresence mode="wait">
-            <motion.div
-              className="capability-copy"
-              key={`${active.id}-copy`}
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <p>{active.meta}</p>
-              <h3>{active.headline}</h3>
-              <span>{active.body}</span>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+              <h3>{item.title}</h3>
+              <p>{item.headline}</p>
+              <small>{item.meta}</small>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
 }
 
-function Packages() {
-  const [open, setOpen] = useState(1);
-
+function PackagesTeaser() {
   return (
-    <section className="packages" id="packages">
+    <section className="teaser package-teaser">
       <div className="section-heading">
         <Reveal>
           <p className="kicker">Fixed-scope packages</p>
@@ -388,48 +344,82 @@ function Packages() {
         </Reveal>
         <Reveal delay={0.1}>
           <p>Starting prices, fixed in the quote. No open-ended hours. No surprise scope.</p>
+          <a className="text-link section-link" href="#/packages">See packages in detail</a>
         </Reveal>
       </div>
-
-      <div className="package-list">
-        {packages.map((item, index) => {
-          const expanded = open === index;
-          return (
-            <article className={expanded ? 'package open' : 'package'} key={item.name}>
-              <button type="button" onClick={() => setOpen(expanded ? -1 : index)} aria-expanded={expanded}>
-                <span className="package-index">0{index + 1}</span>
-                <strong>{item.name}</strong>
-                <span className="package-time">{item.time}</span>
-                <span className="package-price">from {item.price} + taxes</span>
-                <i>{expanded ? '−' : '+'}</i>
-              </button>
-              <AnimatePresence initial={false}>
-                {expanded && (
-                  <motion.div
-                    className="package-detail"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <p>{item.summary}</p>
-                    <ul>{item.items.map((line) => <li key={line}>{line}</li>)}</ul>
-                    <a className="package-cta" href={packageHref(item.name, item.price)}>Request this package ↗</a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+      <div className="package-teaser-grid">
+        {packages.map((item, index) => (
+          <Reveal key={item.name} className="reveal-cell" delay={index * 0.08}>
+            <article className="package-teaser-card">
+              <span className="package-index">0{index + 1}</span>
+              <h3>{item.name}</h3>
+              <p className="teaser-price">from {item.price} <small>+ taxes</small></p>
+              <p className="teaser-time">{item.time}</p>
+              <p>{item.summary}</p>
             </article>
-          );
-        })}
+          </Reveal>
+        ))}
       </div>
-      <p className="fineprint">Package prices are the amount Javed Solutions receives before applicable taxes are added. Final scope and tax treatment are fixed in the quote before work starts.</p>
     </section>
+  );
+}
+
+function HomeCta() {
+  return (
+    <section className="home-cta">
+      <Reveal>
+        <p className="kicker">Start here</p>
+        <h2>Have a design that needs to become buildable?</h2>
+        <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote — or an honest answer if another route fits better.</p>
+        <div className="closing-actions">
+          <a className="button button-light" href={briefHref}>Send brief <span>↗</span></a>
+          <a className="closing-email" href={`mailto:${email}`}>{email}</a>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function CapabilitiesPage() {
+  return (
+    <div className="page">
+      <PageIntro
+        kicker="Capabilities"
+        title={<>One studio.<br />Six ways in.</>}
+        intro="Start with the problem you have today. Add specialists only when the work earns them."
+      />
+      <section className="capabilities page-section">
+        <div className="cap-grid">
+          {capabilities.map((item, index) => (
+            <Reveal key={item.id} className="reveal-cell" delay={(index % 3) * 0.08}>
+              <article className="cap-card">
+                <div className={item.id === 'design' ? 'card-image blend-image' : 'card-image'}>
+                  <img src={item.image} alt={item.alt} loading="lazy" />
+                </div>
+                <div className="cap-card-copy">
+                  <p className="cap-card-meta"><span>{item.number}</span>{item.meta}</p>
+                  <h2>{item.title}</h2>
+                  <h3>{item.headline}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="page-next">
+            <p>Not sure which one fits your problem?</p>
+            <a className="button button-dark" href={briefHref}>Send brief <span>↗</span></a>
+          </div>
+        </Reveal>
+      </section>
+    </div>
   );
 }
 
 function Process() {
   return (
-    <section className="process" id="process">
+    <section className="process">
       <div className="process-intro">
         <Reveal>
           <p className="kicker">How we work</p>
@@ -452,106 +442,200 @@ function Process() {
   );
 }
 
-function About() {
+function PackagesPage() {
   return (
-    <section className="about" id="about">
-      <div className="about-image lead-photo">
-        <img src="images/danial-javed.webp" alt="Danial Javed, lead engineer at Javed Solutions" />
-        <span className="lead-caption"><strong>Danial Javed</strong><em>Lead engineer · Espoo, Finland</em></span>
-      </div>
-      <div className="about-copy">
+    <div className="page">
+      <PageIntro
+        kicker="Fixed-scope packages"
+        title={<>Know the price<br />before we begin.</>}
+        intro="Starting prices, fixed in the quote. No open-ended hours. No surprise scope."
+      />
+      <section className="packages page-section">
+        <div className="package-grid">
+          {packages.map((item, index) => (
+            <Reveal key={item.name} className="reveal-cell" delay={index * 0.08}>
+              <article className="package-card">
+                <span className="package-index">0{index + 1}</span>
+                <h2>{item.name}</h2>
+                <p className="package-card-price">from {item.price} <small>+ taxes</small></p>
+                <p className="teaser-time">{item.time}</p>
+                <p className="package-card-summary">{item.summary}</p>
+                <ul>{item.items.map((line) => <li key={line}>{line}</li>)}</ul>
+                <a className="package-cta" href={packageHref(item.name, item.price)}>Request this package ↗</a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
         <Reveal>
-          <p className="kicker">The studio</p>
-          <h2>A small studio with an industrial memory.</h2>
-          <p>
-            Javed Solutions is led by Danial Javed, a mechanical engineer with three years in
-            manufacturing and pipeline operations before moving into advanced thermal-systems
-            and mechatronics work in Finland. You deal with Danial directly — he scopes the
-            work, leads the engineering and answers for the delivery.
-          </p>
-          <p>
-            Behind the studio is a specialist network of engineers — most have completed their
-            master’s degrees, several work in industry, some are pursuing PhDs, and others are
-            experienced design freelancers. They join a project only when their expertise is
-            genuinely needed, under one accountable lead.
-          </p>
-          <div className="team-map">
-            <p className="team-map-title">One lead in Espoo. Specialists across eight countries.</p>
-            <div className="map-wrap">
-              <img src="images/world-map.png" alt="World map showing the Javed Solutions specialist network" />
-              {[
-                ['Ireland', '48.6%', '17.5%'],
-                ['UK', '49.8%', '17%'],
-                ['Finland', '53.8%', '13%'],
-                ['Germany', '51.7%', '19%'],
-                ['Italy', '52.8%', '24%'],
-                ['Pakistan', '65.5%', '31%'],
-                ['China', '74%', '29%'],
-                ['South Korea', '81.5%', '29.5%'],
-              ].map(([name, left, top]) => (
-                <span key={name} className="map-pin" style={{ left, top }} title={name}><i />{name}</span>
-              ))}
-            </div>
-            <p className="team-map-note">Finland · Germany · Italy · Ireland · UK · Pakistan · China · South Korea — brought in by specialism, introduced before any confidential work begins.</p>
-          </div>
-          <dl>
-            <div><dt>Based</dt><dd>Espoo, Finland</dd></div>
-            <div><dt>Network</dt><dd>Industry engineers, doctoral researchers and experienced design freelancers across design, product development, energy and simulation</dd></div>
-          </dl>
-          <div className="expert-interest" aria-disabled="true">
-            <div>
-              <p className="expert-kicker">For specialists</p>
-              <h3>Are you an expert who could contribute?</h3>
-              <p>We welcome specialists from across engineering, AI, design and product development — if you believe you are a strong fit for the team, expressions of interest will open here soon.</p>
-            </div>
-            <button type="button" disabled>Applications opening soon</button>
-          </div>
+          <p className="fineprint">Package prices are the amount Javed Solutions receives before applicable taxes are added. Final scope and tax treatment are fixed in the quote before work starts.</p>
         </Reveal>
-      </div>
-    </section>
+      </section>
+      <Process />
+    </div>
   );
 }
 
-function Closing() {
+function AboutPage() {
   return (
-    <section className="closing">
-      <img src="brand/javed-solutions-reverse.svg" alt="Javed Solutions" />
-      <Reveal>
-        <h2>Have a design that needs<br />to become buildable?</h2>
-        <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote — or an honest answer if another route fits better.</p>
-        <div className="closing-actions">
-          <a className="button button-light" href={briefHref}>Send a brief <span>↗</span></a>
-          <a className="closing-email" href={`mailto:${email}`}>{email}</a>
+    <div className="page">
+      <section className="about">
+        <div className="about-image lead-photo">
+          <img src="images/danial-javed.webp" alt="Danial Javed, lead engineer at Javed Solutions" />
+          <span className="lead-caption"><strong>Danial Javed</strong><em>Lead engineer · Espoo, Finland</em></span>
         </div>
-        <ul className="brief-checklist">
-          <li>What you are building</li>
-          <li>Sketch, CAD or prototype you already have</li>
-          <li>Deliverable and deadline</li>
-        </ul>
-      </Reveal>
-      <footer>
-        <span>Espoo, Finland</span>
-        <span><a href={`mailto:${email}`}>{email}</a> · <a href="https://linkedin.com/in/muhammad-danial-javed">LinkedIn</a></span>
-        <span>© 2027 Javed Solutions</span>
-      </footer>
-    </section>
+        <div className="about-copy">
+          <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="kicker">About</p>
+            <h1 className="about-title">A small studio with an industrial memory.</h1>
+            <p>
+              Javed Solutions is led by Danial Javed, a mechanical engineer with three years in
+              manufacturing and pipeline operations before moving into advanced thermal-systems
+              and mechatronics work in Finland. You deal with Danial directly — he scopes the
+              work, leads the engineering and answers for the delivery.
+            </p>
+            <p>
+              Behind the studio is a specialist network of engineers — most have completed their
+              master’s degrees, several work in industry, some are pursuing PhDs, and others are
+              experienced design freelancers. They join a project only when their expertise is
+              genuinely needed, under one accountable lead.
+            </p>
+          </motion.div>
+          <Reveal>
+            <div className="team-map">
+              <p className="team-map-title">One lead in Espoo. Specialists across eight countries.</p>
+              <div className="map-wrap">
+                <img src="images/world-map.png" alt="World map showing the Javed Solutions specialist network" loading="lazy" />
+                {[
+                  ['Ireland', '48.6%', '17.5%'],
+                  ['UK', '49.8%', '17%'],
+                  ['Finland', '53.8%', '13%'],
+                  ['Germany', '51.7%', '19%'],
+                  ['Italy', '52.8%', '24%'],
+                  ['Pakistan', '65.5%', '31%'],
+                  ['China', '74%', '29%'],
+                  ['South Korea', '81.5%', '29.5%'],
+                ].map(([name, left, top]) => (
+                  <span key={name} className="map-pin" style={{ left, top }} title={name}><i />{name}</span>
+                ))}
+              </div>
+              <p className="team-map-note">Finland · Germany · Italy · Ireland · UK · Pakistan · China · South Korea — brought in by specialism, introduced before any confidential work begins.</p>
+            </div>
+            <dl>
+              <div><dt>Based</dt><dd>Espoo, Finland</dd></div>
+              <div><dt>Network</dt><dd>Industry engineers, doctoral researchers and experienced design freelancers across design, product development, energy and simulation</dd></div>
+            </dl>
+            <div className="expert-interest" aria-disabled="true">
+              <div>
+                <p className="expert-kicker">For specialists</p>
+                <h3>Are you an expert who could contribute?</h3>
+                <p>We welcome specialists from across engineering, AI, design and product development — if you believe you are a strong fit for the team, expressions of interest will open here soon.</p>
+              </div>
+              <button type="button" disabled>Applications opening soon</button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   );
+}
+
+function ContactPage() {
+  return (
+    <div className="page page-contact">
+      <section className="closing">
+        <img src="brand/javed-solutions-reverse.svg" alt="Javed Solutions" />
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="kicker kicker-light">Contact</p>
+          <h1 className="closing-title">Have a design that needs<br />to become buildable?</h1>
+          <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote — or an honest answer if another route fits better.</p>
+          <div className="closing-actions">
+            <a className="button button-light" href={briefHref}>Send brief <span>↗</span></a>
+            <a className="closing-email" href={`mailto:${email}`}>{email}</a>
+          </div>
+          <ul className="brief-checklist">
+            <li>What you are building</li>
+            <li>Sketch, CAD or prototype you already have</li>
+            <li>Deliverable and deadline</li>
+          </ul>
+        </motion.div>
+        <footer>
+          <span>Espoo, Finland</span>
+          <span>
+            {navItems.map(([id, label], index) => (
+              <span key={id}>{index > 0 && ' · '}<a href={`#/${id}`}>{label}</a></span>
+            ))}
+          </span>
+          <span>© 2027 Javed Solutions</span>
+        </footer>
+      </section>
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Manifesto />
+      <CapabilitiesTeaser />
+      <PackagesTeaser />
+      <HomeCta />
+    </>
+  );
+}
+
+const pageTitles = {
+  home: 'Javed Solutions — Hardware, engineered to be built',
+  capabilities: 'Capabilities — Javed Solutions',
+  packages: 'Packages — Javed Solutions',
+  about: 'About — Javed Solutions',
+  contact: 'Contact — Javed Solutions',
+};
+
+function routeFromHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  if (['capabilities', 'packages', 'about', 'contact'].includes(raw)) return raw;
+  if (raw === 'process') return 'packages';
+  if (raw === 'studio') return 'about';
+  return 'home';
 }
 
 export default function App() {
+  const [route, setRoute] = useState(routeFromHash);
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(routeFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    document.title = pageTitles[route];
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [route]);
+
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <Manifesto />
-        <Capabilities />
-        <Packages />
-        <Process />
-        <About />
-        <Closing />
+      <Header route={route} />
+      <main key={route}>
+        {route === 'home' && <HomePage />}
+        {route === 'capabilities' && <CapabilitiesPage />}
+        {route === 'packages' && <PackagesPage />}
+        {route === 'about' && <AboutPage />}
+        {route === 'contact' && <ContactPage />}
       </main>
-      <a className="mobile-order" href="#packages">See packages · from €290 + taxes</a>
+      {route !== 'contact' && <SiteFooter />}
+      {route === 'home' && (
+        <a className="mobile-order" href="#/packages">See packages · from €290 + taxes</a>
+      )}
     </>
   );
 }
