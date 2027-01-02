@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 const email = 'hello.javedsolutions@outlook.com';
-const briefHref = `mailto:${email}?subject=${encodeURIComponent('Javed Solutions project brief')}&body=${encodeURIComponent('What are you building?\n\nWhat do you already have — sketch, CAD or prototype?\n\nWhat deliverable do you need?\n\nWhen do you need it?')}`;
-const packageHref = (name, price) => `mailto:${email}?subject=${encodeURIComponent(`Javed Solutions — ${name} package`)}&body=${encodeURIComponent(`Package: ${name} (from ${price} + taxes)\n\nWhat are you building?\n\nWhat do you already have — sketch, CAD or prototype?\n\nWhat deliverable do you need?\n\nWhen do you need it?`)}`;
+const briefHref = `mailto:${email}?subject=${encodeURIComponent('Javed Solutions project brief')}&body=${encodeURIComponent('What are you building?\n\nWhat do you already have? Sketch, CAD or prototype?\n\nWhat deliverable do you need?\n\nWhen do you need it?')}`;
+const packageHref = (name, price) => `mailto:${email}?subject=${encodeURIComponent(`Javed Solutions: ${name} package`)}&body=${encodeURIComponent(`Package: ${name} (from ${price} + taxes)\n\nWhat are you building?\n\nWhat do you already have? Sketch, CAD or prototype?\n\nWhat deliverable do you need?\n\nWhen do you need it?`)}`;
 
 const capabilities = [
   {
@@ -11,10 +11,10 @@ const capabilities = [
     number: '01',
     title: 'Mechanical design',
     headline: 'From a rough idea to a defined machine.',
-    body: 'Parts, assemblies, mechanisms and fixtures designed around function, assembly and manufacture — not just appearance in CAD.',
+    body: 'Parts, assemblies, mechanisms and fixtures designed around function, assembly and manufacture, not only appearance in CAD.',
     image: 'images/axiom-6.webp',
     alt: 'AXIOM-6 six-axis robotic arm CAD model',
-    meta: 'SolidWorks · Creo · Siemens NX',
+    meta: 'SolidWorks, Creo, Siemens NX',
   },
   {
     id: 'simulation',
@@ -24,7 +24,7 @@ const capabilities = [
     body: 'FEA, CFD and motion studies that answer a specific design question, with assumptions and limits stated plainly.',
     image: 'images/turbine-cfd.webp',
     alt: 'Complex turbine CFD simulation with streamlines and thermal fields',
-    meta: 'ANSYS · Abaqus · MATLAB',
+    meta: 'ANSYS, Abaqus, MATLAB',
   },
   {
     id: 'thermal',
@@ -34,7 +34,7 @@ const capabilities = [
     body: 'Cooling paths, airflow and heat-transfer checks for hardware where temperature decides whether the product works.',
     image: 'images/jet-engine.jpg',
     alt: 'Close-up of turbofan engine blades',
-    meta: 'CFD · Heat transfer · Cooling systems',
+    meta: 'CFD, heat transfer, cooling systems',
   },
   {
     id: 'manufacturing',
@@ -44,27 +44,27 @@ const capabilities = [
     body: 'Dimensioned drawings, BOMs, STEP files and supplier-ready documentation, checked against the agreed brief.',
     image: 'images/turbine-rotor.webp',
     alt: 'Industrial turbine rotor prepared in a workshop',
-    meta: 'Drawings · BOM · STEP · PDF',
+    meta: 'Drawings, BOM, STEP, PDF',
   },
   {
     id: 'printing',
     number: '05',
     title: 'Prototyping & 3D printing',
     headline: 'Hold it before you commit to it.',
-    body: 'Print-ready parts, fit checks, fixtures and iteration support — designed for the printer, material and tolerances you actually have.',
+    body: 'Print-ready parts, fit checks, fixtures and iteration support, designed for the printer, material and tolerances you actually have.',
     image: 'images/printing-closeup.jpg',
     alt: '3D printer extruder building a prototype part layer by layer',
-    meta: 'FDM · Fit checks · Fixtures · Iteration',
+    meta: 'FDM, fit checks, fixtures',
   },
   {
     id: 'modelling',
     number: '06',
     title: 'Modelling, AI & dashboards',
-    headline: 'The machine, understood as a system.',
-    body: 'Dynamic models, control logic, Python analysis, AI-accelerated workflows and human-machine interfaces that turn test data and machine behaviour into decisions.',
+    headline: 'Understand the machine as a system.',
+    body: 'Dynamic models, control logic and Python analysis. We also use AI tools and build human-machine interfaces for test data and machine behaviour.',
     image: 'images/control-dashboard.jpg',
     alt: 'Engineer monitoring industrial systems across control dashboards',
-    meta: 'Simulink · Simscape · Python · AI workflows · HMI',
+    meta: 'Simulink, Simscape, Python, HMI',
   },
 ];
 
@@ -145,6 +145,7 @@ function Reveal({ children, className = '', delay = 0 }) {
 }
 
 const navItems = [
+  ['home', 'Home'],
   ['capabilities', 'Capabilities'],
   ['packages', 'Packages'],
   ['about', 'About'],
@@ -161,7 +162,7 @@ function Header({ route }) {
         {navItems.map(([id, label]) => (
           <a
             key={id}
-            href={`#/${id}`}
+            href={id === 'home' ? '#/' : `#/${id}`}
             className={route === id ? 'active' : ''}
             aria-current={route === id ? 'page' : undefined}
           >
@@ -177,10 +178,10 @@ function Header({ route }) {
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span>© 2027 Javed Solutions · Espoo, Finland</span>
+      <span>© 2027 Javed Solutions, Espoo, Finland</span>
       <nav aria-label="Footer navigation">
         {navItems.map(([id, label]) => (
-          <a key={id} href={`#/${id}`}>{label}</a>
+          <a key={id} href={id === 'home' ? '#/' : `#/${id}`}>{label}</a>
         ))}
       </nav>
       <a href={`mailto:${email}`}>{email}</a>
@@ -215,7 +216,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          Mechanical engineering studio · Espoo
+          Mechanical engineering studio in Espoo
         </motion.p>
         <h1>
           {['Hardware,', 'engineered', 'to be built.'].map((line, index) => (
@@ -256,7 +257,7 @@ function Hero() {
         <img src="images/axiom-6.webp" alt="AXIOM-6 six-axis robotic arm designed in CAD" />
         <figcaption>
           <span>AXIOM-6</span>
-          <span>Six-axis robot · CAD · Dynamics · FEA screening</span>
+          <span>Six-axis robot: CAD, dynamics, FEA screening</span>
         </figcaption>
       </motion.figure>
 
@@ -311,10 +312,10 @@ function CapabilitiesTeaser() {
       <div className="section-heading">
         <Reveal>
           <p className="kicker">Capabilities</p>
-          <h2>One studio.<br />Six ways in.</h2>
+          <h2>Six capabilities.</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p>Start with the problem you have today. Add specialists only when the work earns them.</p>
+          <p>Start with the problem you have today. We bring in specialists only when a project needs their expertise.</p>
           <a className="text-link section-link" href="#/capabilities">Explore capabilities</a>
         </Reveal>
       </div>
@@ -343,7 +344,7 @@ function PackagesTeaser() {
           <h2>Know the price<br />before we begin.</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p>Starting prices, fixed in the quote. No open-ended hours. No surprise scope.</p>
+          <p>Starting prices are fixed in the quote, with the scope agreed before work begins.</p>
           <a className="text-link section-link" href="#/packages">See packages in detail</a>
         </Reveal>
       </div>
@@ -370,7 +371,7 @@ function HomeCta() {
       <Reveal>
         <p className="kicker">Start here</p>
         <h2>Have a design that needs to become buildable?</h2>
-        <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote — or an honest answer if another route fits better.</p>
+        <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote, or an honest answer if another route fits better.</p>
         <div className="closing-actions">
           <a className="button button-light" href={briefHref}>Send brief <span>↗</span></a>
           <a className="closing-email" href={`mailto:${email}`}>{email}</a>
@@ -385,8 +386,8 @@ function CapabilitiesPage() {
     <div className="page">
       <PageIntro
         kicker="Capabilities"
-        title={<>One studio.<br />Six ways in.</>}
-        intro="Start with the problem you have today. Add specialists only when the work earns them."
+        title="Six capabilities."
+        intro="Start with the problem you have today. We bring in specialists only when a project needs their expertise."
       />
       <section className="capabilities page-section">
         <div className="cap-grid">
@@ -423,8 +424,8 @@ function Process() {
       <div className="process-intro">
         <Reveal>
           <p className="kicker">How we work</p>
-          <h2>One accountable lead.<br />No handoff fog.</h2>
-          <p>Specialists can contribute behind the scenes. Responsibility never becomes vague.</p>
+          <h2>One person answers<br />for the work.</h2>
+          <p>Specialists can contribute behind the scenes. You always know who is responsible for delivery.</p>
         </Reveal>
       </div>
       <div className="process-steps">
@@ -448,7 +449,7 @@ function PackagesPage() {
       <PageIntro
         kicker="Fixed-scope packages"
         title={<>Know the price<br />before we begin.</>}
-        intro="Starting prices, fixed in the quote. No open-ended hours. No surprise scope."
+        intro="Starting prices are fixed in the quote, with the scope agreed before work begins."
       />
       <section className="packages page-section">
         <div className="package-grid">
@@ -476,68 +477,84 @@ function PackagesPage() {
 }
 
 function AboutPage() {
+  const specialistCountries = [
+    ['Finland', '53.8%', '13%'],
+    ['Germany', '51.7%', '19%'],
+    ['Italy', '52.8%', '24%'],
+    ['Ireland', '48.6%', '17.5%'],
+    ['UK', '49.8%', '17%'],
+    ['Pakistan', '65.5%', '31%'],
+    ['China', '73.5%', '29%'],
+    ['South Korea', '81%', '29%'],
+  ];
+
   return (
     <div className="page">
       <section className="about">
-        <div className="about-image lead-photo">
-          <img src="images/danial-javed.webp" alt="Danial Javed, lead engineer at Javed Solutions" />
-          <span className="lead-caption"><strong>Danial Javed</strong><em>Lead engineer · Espoo, Finland</em></span>
-        </div>
-        <div className="about-copy">
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="kicker">About</p>
-            <h1 className="about-title">A small studio with an industrial memory.</h1>
-            <p>
-              Javed Solutions is led by Danial Javed, a mechanical engineer with three years in
-              manufacturing and pipeline operations before moving into advanced thermal-systems
-              and mechatronics work in Finland. You deal with Danial directly — he scopes the
-              work, leads the engineering and answers for the delivery.
-            </p>
-            <p>
-              Behind the studio is a specialist network of engineers — most have completed their
-              master’s degrees, several work in industry, some are pursuing PhDs, and others are
-              experienced design freelancers. They join a project only when their expertise is
-              genuinely needed, under one accountable lead.
-            </p>
-          </motion.div>
-          <Reveal>
-            <div className="team-map">
-              <p className="team-map-title">One lead in Espoo. Specialists across eight countries.</p>
-              <div className="map-wrap">
-                <img src="images/world-map.png" alt="World map showing the Javed Solutions specialist network" loading="lazy" />
-                {[
-                  ['Ireland', '48.6%', '17.5%'],
-                  ['UK', '49.8%', '17%'],
-                  ['Finland', '53.8%', '13%'],
-                  ['Germany', '51.7%', '19%'],
-                  ['Italy', '52.8%', '24%'],
-                  ['Pakistan', '65.5%', '31%'],
-                  ['China', '74%', '29%'],
-                  ['South Korea', '81.5%', '29.5%'],
-                ].map(([name, left, top]) => (
-                  <span key={name} className="map-pin" style={{ left, top }} title={name}><i />{name}</span>
-                ))}
-              </div>
-              <p className="team-map-note">Finland · Germany · Italy · Ireland · UK · Pakistan · China · South Korea — brought in by specialism, introduced before any confidential work begins.</p>
+        <div className="about-top">
+          <figure className="about-portrait">
+            <div className="about-portrait-frame">
+              <img src="images/danial-javed.webp" alt="Danial Javed, lead engineer at Javed Solutions" />
             </div>
+            <figcaption>
+              <strong>Danial Javed</strong>
+              <span>Lead engineer, Espoo, Finland</span>
+            </figcaption>
+          </figure>
+          <div className="about-copy">
+            <motion.div
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="kicker">About</p>
+              <h1 className="about-title">A small studio, led from Espoo.</h1>
+              <p>
+                Javed Solutions is led by Danial Javed, a mechanical engineer with three years in
+                manufacturing and pipeline operations before moving into advanced thermal-systems
+                and mechatronics work in Finland. You deal with Danial directly. He scopes the
+                work, leads the engineering and answers for the delivery.
+              </p>
+              <p>
+                Behind the studio is a specialist network of engineers. Most have completed their
+                master’s degrees, several work in industry, some are pursuing PhDs, and others are
+                experienced design freelancers. They join a project only when their expertise is
+                needed, under one accountable lead.
+              </p>
+            </motion.div>
             <dl>
               <div><dt>Based</dt><dd>Espoo, Finland</dd></div>
               <div><dt>Network</dt><dd>Industry engineers, doctoral researchers and experienced design freelancers across design, product development, energy and simulation</dd></div>
             </dl>
-            <div className="expert-interest" aria-disabled="true">
-              <div>
-                <p className="expert-kicker">For specialists</p>
-                <h3>Are you an expert who could contribute?</h3>
-                <p>We welcome specialists from across engineering, AI, design and product development — if you believe you are a strong fit for the team, expressions of interest will open here soon.</p>
-              </div>
-              <button type="button" disabled>Applications opening soon</button>
-            </div>
-          </Reveal>
+          </div>
         </div>
+
+        <Reveal>
+          <div className="team-map">
+            <h2 className="team-map-title">One lead in Espoo. Specialists across eight countries.</h2>
+            <div className="map-wrap">
+              <img src="images/world-map.png" alt="World map showing where the Javed Solutions specialist network is based" loading="lazy" />
+              {specialistCountries.map(([name, left, top]) => (
+                <span key={name} className="map-dot" style={{ left, top }} title={name} aria-hidden="true" />
+              ))}
+            </div>
+            <ul className="map-countries" aria-label="Countries in the specialist network">
+              {specialistCountries.map(([name]) => <li key={name}>{name}</li>)}
+            </ul>
+            <p className="team-map-note">Specialists are brought in by specialism and introduced before any confidential work begins.</p>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div className="expert-interest" aria-disabled="true">
+            <div>
+              <p className="expert-kicker">For specialists</p>
+              <h3>Are you an expert who could contribute?</h3>
+              <p>We welcome specialists from across engineering, AI, design and product development. If you think you would fit the team, you will be able to apply here soon.</p>
+            </div>
+            <button type="button" disabled>Applications opening soon</button>
+          </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -555,7 +572,7 @@ function ContactPage() {
         >
           <p className="kicker kicker-light">Contact</p>
           <h1 className="closing-title">Have a design that needs<br />to become buildable?</h1>
-          <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote — or an honest answer if another route fits better.</p>
+          <p>Send a sketch, CAD file or short description. You will get a fixed-scope quote, or an honest answer if another route fits better.</p>
           <div className="closing-actions">
             <a className="button button-light" href={briefHref}>Send brief <span>↗</span></a>
             <a className="closing-email" href={`mailto:${email}`}>{email}</a>
@@ -568,11 +585,11 @@ function ContactPage() {
         </motion.div>
         <footer>
           <span>Espoo, Finland</span>
-          <span>
-            {navItems.map(([id, label], index) => (
-              <span key={id}>{index > 0 && ' · '}<a href={`#/${id}`}>{label}</a></span>
+          <nav className="contact-footer-nav" aria-label="Contact page navigation">
+            {navItems.map(([id, label]) => (
+              <a key={id} href={id === 'home' ? '#/' : `#/${id}`}>{label}</a>
             ))}
-          </span>
+          </nav>
           <span>© 2027 Javed Solutions</span>
         </footer>
       </section>
@@ -593,11 +610,11 @@ function HomePage() {
 }
 
 const pageTitles = {
-  home: 'Javed Solutions — Hardware, engineered to be built',
-  capabilities: 'Capabilities — Javed Solutions',
-  packages: 'Packages — Javed Solutions',
-  about: 'About — Javed Solutions',
-  contact: 'Contact — Javed Solutions',
+  home: 'Javed Solutions: Hardware, engineered to be built',
+  capabilities: 'Capabilities: Javed Solutions',
+  packages: 'Packages: Javed Solutions',
+  about: 'About: Javed Solutions',
+  contact: 'Contact: Javed Solutions',
 };
 
 function routeFromHash() {
@@ -634,7 +651,7 @@ export default function App() {
       </main>
       {route !== 'contact' && <SiteFooter />}
       {route === 'home' && (
-        <a className="mobile-order" href="#/packages">See packages · from €290 + taxes</a>
+        <a className="mobile-order" href="#/packages">See packages: from €290 + taxes</a>
       )}
     </>
   );
