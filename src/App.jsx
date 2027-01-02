@@ -469,6 +469,7 @@ function PackagesPage() {
         </div>
         <Reveal>
           <p className="fineprint">Package prices are the amount Javed Solutions receives before applicable taxes are added. Final scope and tax treatment are fixed in the quote before work starts.</p>
+          <p className="fineprint">Smaller or ongoing work can be booked hourly at €75 per hour plus taxes (minimum 2 hours), or as a half day at €280 for up to 4 hours and a day at €520 for up to 8 hours, plus taxes, always with a written cap agreed before work starts. For a defined deliverable, a fixed-scope package is usually better value.</p>
         </Reveal>
       </section>
       <Process />
